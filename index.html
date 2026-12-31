@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BBQ Party</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: sans-serif; }
+    #hud { position: absolute; top: 10px; left: 10px; color: #fff; background: rgba(0,0,0,0.5); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+    #join { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.8); color: #fff; gap: 12px; }
+    #join input { padding: 8px; font-size: 16px; border-radius: 4px; border: none; }
+    #join button { padding: 8px 16px; font-size: 16px; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">Players: <span id="count">0</span>/8 · WASD = move<br><span id="mic"></span></div>
+  <div id="join">
+    <h2>BBQ Party</h2>
+    <input id="name" placeholder="Tomar naam" maxlength="16" />
+    <button id="start">Join</button>
+    <div id="err"></div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
